@@ -1,0 +1,134 @@
+[
+  {
+    "title": "When Clean Architecture Gets Out of Hand",
+    "cat": "Mind Spills",
+    "date": "March 20, 2026",
+    "min": 4,
+    "excerpt": "Layers and abstractions are useful when they protect a real boundary. Added without a concrete need, they make a small feature harder to follow and change.",
+    "sections": [
+      {
+        "heading": "The cost of an abstraction",
+        "body": "A new interface, factory, or service layer creates another concept that a teammate must navigate. That cost can be worthwhile when it isolates a changing dependency, supports multiple implementations, or makes a complex rule easier to test. It is not automatically worthwhile just because a framework can generate it."
+      },
+      {
+        "heading": "Start with the simplest real flow",
+        "body": "For a small to-do feature, a clear function that validates input and saves a task may be enough. If a second storage backend or a second consumer appears, a boundary can then be introduced around the code that actually varies. This keeps the design connected to observed needs."
+      },
+      {
+        "heading": "A practical design check",
+        "body": "Before adding a layer, ask what change it makes cheaper and which current code it simplifies. If the answer is only a possible future that has no evidence yet, keep the implementation direct. Refactor when repetition or change pressure becomes visible."
+      }
+    ],
+    "_order": 2
+  },
+  {
+    "title": "A Letter to My Future Self at 3 AM",
+    "cat": "Unsent Notes",
+    "date": "April 11, 2026",
+    "min": 3,
+    "excerpt": "A late-night build failure can make a small bug feel like a disaster. A calm reset usually beats another exhausted hour of guessing.",
+    "sections": [
+      {
+        "heading": "Pause before changing everything",
+        "body": "When a build fails late at night, save the exact error and the command that produced it. Avoid changing several files at once or deleting configuration out of frustration. A reproducible failure gives tomorrow-you a useful starting point instead of a mystery."
+      },
+      {
+        "heading": "Leave a handoff note",
+        "body": "Write down what you expected, what happened, what you already tried, and the next smallest experiment. Commit or stash work safely if needed, then step away. This turns an interrupted session into a clear investigation rather than a memory test."
+      },
+      {
+        "heading": "Return with fresh attention",
+        "body": "After rest, rerun the same command before making a fix. The failure may be obvious with a clear head, and the evidence helps separate the root cause from guesses. Progress includes knowing when to stop and preserve a clean next step."
+      }
+    ],
+    "_order": 4
+  },
+  {
+    "title": "The 27-Tab Rabbit Hole Theory",
+    "cat": "Mind Spills",
+    "date": "June 29, 2026",
+    "min": 3,
+    "excerpt": "Curiosity is useful until research stops serving the original question. Keep a question, a time limit, and one note that tells you whether a detour was worth it.",
+    "sections": [
+      {
+        "heading": "A detour needs a question",
+        "body": "Opening another article can feel like progress, but a growing pile of tabs makes it harder to remember what you were trying to learn. Write the original question first, then note what evidence would answer it. This gives research a direction."
+      },
+      {
+        "heading": "Capture the useful part",
+        "body": "When a promising detour appears, save the source and one sentence about why it matters. Return to the main task before opening more branches. A short research note preserves the insight without demanding that every interesting link be read immediately."
+      },
+      {
+        "heading": "Close with a decision",
+        "body": "At the end of a research session, record what changed in your understanding and the next action. If nothing changes, the detour may have been interesting but unnecessary. Curiosity remains valuable when it produces a question, a useful note, or a deliberate new project."
+      }
+    ],
+    "_order": 13
+  },
+  {
+    "title": "Notes From a Week of Building Too Many Things",
+    "cat": "Rambles",
+    "date": "July 8, 2026",
+    "min": 3,
+    "excerpt": "Starting ideas is easy; finishing requires a smaller scope and a clear definition of done. A weekly review can turn scattered experiments into shipped work.",
+    "sections": [
+      {
+        "heading": "Why projects multiply",
+        "body": "A new idea offers quick excitement, while an existing project eventually asks for testing, documentation, and decisions about details. Switching feels productive because there is always a fresh beginning, but each unfinished project keeps context and maintenance costs around."
+      },
+      {
+        "heading": "Choose one finish line",
+        "body": "Define the smallest useful version of the project and a visible completion condition, such as one user flow working from start to finish. Put extra ideas into a backlog rather than expanding the current scope. Work in short blocks that end with a running, demonstrable result."
+      },
+      {
+        "heading": "Close the loop each week",
+        "body": "Review what shipped, what stalled, and what should be paused. Archive experiments that no longer matter and write a restart note for anything worth returning to. Finishing one modest project gives better evidence of progress than opening several ambitious ones."
+      }
+    ],
+    "_order": 14
+  },
+  {
+    "title": "Iced Americano Philosophy",
+    "cat": "Rambles",
+    "date": "July 16, 2026",
+    "min": 3,
+    "excerpt": "A small pause can improve a debugging session more than frantic edits. Slow down, observe the evidence, and change one thing at a time.",
+    "sections": [
+      {
+        "heading": "A pause changes the problem",
+        "body": "When a task becomes frustrating, repeated edits often follow the latest guess rather than the evidence. Step away briefly, then describe what the system actually does and what you expected instead. That simple reset turns a vague feeling into a testable difference."
+      },
+      {
+        "heading": "Keep the next step small",
+        "body": "Choose one experiment that can distinguish between likely causes: inspect a value, reproduce the issue with a smaller input, or revert one recent change. Record the result before trying another change. This makes a debugging session easier to follow and undo."
+      },
+      {
+        "heading": "Ritual is useful when it restores focus",
+        "body": "Coffee is not a fix for a bug, and a break does not replace careful testing. The useful part is the pause that lets attention return. Use a brief reset when you notice yourself repeating the same action without learning anything new."
+      }
+    ],
+    "_order": 15
+  },
+  {
+    "title": "To the Idea I Abandoned Halfway",
+    "cat": "Unsent Notes",
+    "date": "September 14, 2026",
+    "min": 3,
+    "excerpt": "An unfinished experiment can still teach you something. Decide whether to archive it, extract the useful lesson, or give it one small and realistic finish line.",
+    "sections": [
+      {
+        "heading": "Separate the idea from the unfinished work",
+        "body": "A project can stall because the problem changed, the scope grew, or another commitment became more important. That does not mean the original idea was worthless. Write down what you hoped to learn and what the current version already taught you."
+      },
+      {
+        "heading": "Choose: finish, pause, or archive",
+        "body": "If the project still matters, cut it to one useful outcome and give it a specific time box. If timing is the issue, save a restart note with the next step and required setup. If the goal no longer matters, archive the code and remove it from the active list."
+      },
+      {
+        "heading": "Keep the lesson reusable",
+        "body": "Record the part worth keeping: a technique, a user insight, a failed assumption, or a component that can move elsewhere. This preserves value without requiring every experiment to become a polished product. A deliberate ending is also a form of finishing."
+      }
+    ],
+    "_order": 21
+  }
+]
