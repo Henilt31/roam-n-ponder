@@ -1,0 +1,178 @@
+[
+  {
+    "title": "The Editor Setup I Use to Ship Full-Stack Apps",
+    "cat": "Setup Guides",
+    "date": "April 2, 2026",
+    "min": 5,
+    "excerpt": "A good editor setup removes repeated friction: consistent formatting, quick navigation, a visible terminal, and a small set of dependable tools.",
+    "sections": [
+      {
+        "heading": "Automate the boring checks",
+        "body": "Enable format-on-save and keep linting consistent with the project so style and common mistakes are caught while editing. Use the language server for diagnostics and rename-safe refactors. These defaults make the editor helpful without turning every keystroke into a slow collection of extensions."
+      },
+      {
+        "heading": "Keep the whole app in view",
+        "body": "For a frontend and backend that live together, a multi-root workspace or clear monorepo folders make switching easier. Keep a terminal available for the dev server, tests, and Git. An HTTP request file or REST extension can document and replay API calls beside the code that implements them."
+      },
+      {
+        "heading": "Make the setup portable",
+        "body": "Save only useful settings and recommended extensions in the repository, and document any machine-specific steps separately. A clean install is the real test: if a teammate cannot open the project and run it with a short checklist, the setup still depends on hidden local state."
+      }
+    ],
+    "_order": 3
+  },
+  {
+    "title": "Bugs That Only Appear During the Demo",
+    "cat": "Meme Vault",
+    "date": "April 19, 2026",
+    "min": 3,
+    "excerpt": "A demo machine exposes assumptions about environment variables, seeded data, network access, and startup order. Rehearse the exact path before presenting.",
+    "sections": [
+      {
+        "heading": "Why the demo environment differs",
+        "body": "A project may work locally because it relies on an uncommitted .env file, cached data, a service already running, or a browser session that hides an authentication step. Another machine starts from a clean state and reveals those assumptions immediately."
+      },
+      {
+        "heading": "Rehearse from a clean start",
+        "body": "Follow the demo instructions on a fresh terminal or another machine: install dependencies, set documented configuration, start services in order, and use realistic data. Check the network connection and permissions you will actually have. Fix setup gaps rather than relying on a last-minute manual ritual."
+      },
+      {
+        "heading": "Have a recovery path",
+        "body": "Keep a local copy of sample data and a short fallback recording or screenshots if the presentation environment fails. A backup should support the explanation, not conceal a broken feature. A predictable setup and a calm fallback make the work easier to evaluate."
+      }
+    ],
+    "_order": 5
+  },
+  {
+    "title": "Tutorial Hell Is Mostly a Comfort Zone",
+    "cat": "Spicy Opinions",
+    "date": "May 1, 2026",
+    "min": 4,
+    "excerpt": "Watching lessons feels safe, but building reveals what you can actually apply. Use tutorials to learn a technique, then practice without following along.",
+    "sections": [
+      {
+        "heading": "Recognition is not recall",
+        "body": "A tutorial lets you recognize a solution while the instructor supplies the next step. Starting from a blank file requires recalling the idea, choosing a structure, and handling errors yourself. That gap is normal, and it is where practice becomes useful."
+      },
+      {
+        "heading": "Turn a lesson into a small project",
+        "body": "After learning a concept, close the video and build one small variation from memory. Change a requirement, such as adding search to a list or saving a setting between visits. When stuck, search the specific error or consult documentation, then explain why the fix works."
+      },
+      {
+        "heading": "Use tutorials with a stopping point",
+        "body": "Choose a lesson for a concrete question, take brief notes, and stop when you can apply the idea once without copying. A finished imperfect project teaches more about integration and debugging than a long queue of untouched courses."
+      }
+    ],
+    "_order": 6
+  },
+  {
+    "title": "TIL: Git Remembers Things You Thought You Deleted",
+    "cat": "Tiny Truths",
+    "date": "May 9, 2026",
+    "min": 3,
+    "excerpt": "Git’s reflog records recent movements of HEAD, which can help recover a commit after a reset or deleted branch while the object still exists.",
+    "sections": [
+      {
+        "heading": "What the reflog records",
+        "body": "The reflog is a local record of where a repository reference such as HEAD has pointed recently. It often preserves the commit you left behind after a reset, rebase, or branch deletion, even when that commit is no longer reachable from a named branch."
+      },
+      {
+        "heading": "Recover a commit safely",
+        "body": "Run `git reflog` and identify the entry from before the mistaken operation. Inspect it with `git show <hash>`, then create a recovery branch with `git branch recovery <hash>`. A named branch protects the commit while you decide how to restore it."
+      },
+      {
+        "heading": "Know the limit",
+        "body": "The reflog is local and expires; it is not a substitute for a remote backup. Avoid running cleanup commands while recovering data, and verify the recovered files before resetting another branch. The earlier you notice the mistake, the better the chance the commit remains available."
+      }
+    ],
+    "_order": 7
+  },
+  {
+    "title": "Things That Refuse to Work for No Reason",
+    "cat": "Meme Vault",
+    "date": "August 3, 2026",
+    "min": 3,
+    "excerpt": "When software seems inexplicably broken, compare the expected and actual state: logs, configuration, versions, network, and the smallest reproducible case.",
+    "sections": [
+      {
+        "heading": "Replace “no reason” with observations",
+        "body": "Write down the exact action, expected result, actual result, and error message. Check whether the service started, which port it uses, what configuration it loaded, and whether the request reaches it. Logs and timestamps turn a mysterious failure into evidence."
+      },
+      {
+        "heading": "Reduce the number of variables",
+        "body": "Reproduce the issue with the smallest input and simplest path. Compare the working and failing environments: runtime version, environment variables, dependencies, permissions, and cached state. Change one variable at a time so the result points toward a cause."
+      },
+      {
+        "heading": "Keep the fix explainable",
+        "body": "Restarting can clear stale state, but record what changed and confirm the problem does not return. If a fix depends on a manual step, document or automate that step. A repeatable diagnosis is more useful than a lucky sequence of restarts."
+      }
+    ],
+    "_order": 17
+  },
+  {
+    "title": "Self-Hosting Your Own AI Stack, Step by Step",
+    "cat": "Setup Guides",
+    "date": "August 12, 2026",
+    "min": 6,
+    "excerpt": "Build a local AI stack in layers: model runner, retrieval or storage, a small API, then a user interface. Verify each layer before adding the next.",
+    "sections": [
+      {
+        "heading": "Begin with one working model call",
+        "body": "Install a model runner from a trusted source and make a short prompt locally. Record the model, memory use, response time, and the limits of the machine. Keeping the first milestone small makes it easier to tell whether a later issue comes from the model or the surrounding stack."
+      },
+      {
+        "heading": "Add capabilities only when needed",
+        "body": "If answers must use private documents, add an indexing and retrieval layer, then inspect which passages it returns. Put the model behind a small API only when another client needs it. A simple interface can come last, once the request and response shape is stable."
+      },
+      {
+        "heading": "Make the stack maintainable",
+        "body": "Keep model settings, data storage, and API configuration explicit. Log errors without exposing private prompts or documents, and provide a clear way to reset test data. Keep components replaceable so one model runner or vector store is not tangled through the entire app."
+      }
+    ],
+    "_order": 18
+  },
+  {
+    "title": "Not Every Project Needs a Microservice",
+    "cat": "Spicy Opinions",
+    "date": "August 21, 2026",
+    "min": 4,
+    "excerpt": "A modular monolith often gives a small team clearer boundaries with less operational overhead. Split a service when measured needs justify the extra distributed-system work.",
+    "sections": [
+      {
+        "heading": "Services introduce real costs",
+        "body": "Separate services add network calls, deployment coordination, monitoring, retries, versioned contracts, and more places for failures. Those costs may be justified by independent scaling, ownership, or reliability needs, but they exist even when the application has few users."
+      },
+      {
+        "heading": "Start with boundaries inside one app",
+        "body": "Organize a monolith into modules with clear responsibilities and limited data access. Keep business rules away from framework details, and make module interfaces explicit. This can preserve a path to later extraction without paying the cost of remote communication today."
+      },
+      {
+        "heading": "Split in response to evidence",
+        "body": "Measure bottlenecks, deployment conflicts, team ownership, and reliability problems. If one part needs to scale or release independently, isolate that boundary and define its contract before extracting it. Architecture should answer a current constraint, not imitate a larger company."
+      }
+    ],
+    "_order": 19
+  },
+  {
+    "title": "TIL: Badminton Taught Me About Debugging",
+    "cat": "Tiny Truths",
+    "date": "September 2, 2026",
+    "min": 3,
+    "excerpt": "Follow the shuttle, not the racket: trace the data that actually moves through a failing program instead of trusting assumptions about the code.",
+    "sections": [
+      {
+        "heading": "Follow the value through the program",
+        "body": "A bug often appears far from where its cause began. Track the input through parsing, transformation, storage, and display. At each boundary, inspect the value and its type. This reveals where actual state first differs from the expected state."
+      },
+      {
+        "heading": "Reproduce before you swing",
+        "body": "Create the smallest input that triggers the bug and write down the steps to reproduce it. Add a focused log, breakpoint, or assertion at the boundary where the value changes. A repeatable case prevents a proposed fix from hiding the symptom without addressing its cause."
+      },
+      {
+        "heading": "Use the evidence to choose a fix",
+        "body": "Once the first incorrect value is located, fix the responsible transformation and add a regression test for that input. Avoid adding checks everywhere unless each check protects a real boundary. Good debugging is deliberate positioning: observe first, then make a targeted change."
+      }
+    ],
+    "_order": 20
+  }
+]
