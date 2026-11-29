@@ -1,0 +1,46 @@
+[
+  {
+    "title": "Team Assignments: The Unofficial Survival Guide",
+    "cat": "Campus Chronicles",
+    "date": "March 8, 2026",
+    "min": 4,
+    "excerpt": "A group project is an integration problem as much as a teamwork problem. Clear ownership and early shared builds prevent the last-night merge disaster.",
+    "sections": [
+      {
+        "heading": "Agree on the contract first",
+        "body": "Before dividing tasks, write down what the finished project must do, who owns each part, and how those parts communicate. For software, agree on API routes, data shapes, file names, and environment setup. A short shared checklist prevents teammates from building incompatible versions of the same feature."
+      },
+      {
+        "heading": "Integrate while there is still time",
+        "body": "Build a thin end-to-end version early: one screen, one request, one saved result. This exposes missing dependencies before the deadline. Keep work in small commits, review changes together, and reserve real time for testing the combined project rather than assuming separate pieces will fit automatically."
+      },
+      {
+        "heading": "Make the workload visible",
+        "body": "Use small tasks with named owners and frequent check-ins. If someone is blocked, surface it early and reassign a specific piece instead of waiting for a vague progress update. The strongest group project is one every member can explain, run, and demonstrate."
+      }
+    ],
+    "_order": 0
+  },
+  {
+    "title": "Surviving Exam Week With Caffeine and Optimism",
+    "cat": "Campus Chronicles",
+    "date": "July 25, 2026",
+    "min": 4,
+    "excerpt": "A realistic exam plan uses short recall sessions, practice questions, and protected rest. Repeatedly testing what you know beats rereading everything at once.",
+    "sections": [
+      {
+        "heading": "Plan by topic and time",
+        "body": "List the exam topics, mark the ones that need the most work, and split study time into short sessions. Give each session one outcome, such as solving three problems or explaining a concept without notes. A specific plan is easier to adjust than a vague goal to study all day."
+      },
+      {
+        "heading": "Practice retrieval, not just recognition",
+        "body": "Close the notes and recall definitions, derive a result, or solve a past question. Check the answer, identify the exact gap, and revisit only that material. Spacing these attempts over multiple days helps reveal what is retained and what merely looked familiar."
+      },
+      {
+        "heading": "Protect the basics",
+        "body": "Keep sleep, water, meals, and short breaks in the schedule. Exhaustion makes concentration and recall harder, so an all-night session can cost more than it gains. Use caffeine carefully and follow the exam instructions rather than relying on a last-minute rush."
+      }
+    ],
+    "_order": 16
+  }
+]
