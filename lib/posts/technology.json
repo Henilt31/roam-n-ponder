@@ -1,0 +1,134 @@
+[
+  {
+    "title": "Why Your Cache Evicts the Wrong Thing",
+    "cat": "Data Structure Den",
+    "date": "March 14, 2026",
+    "min": 4,
+    "excerpt": "LRU is fast and useful, but recent use is only a guess about future value. Learn the data structure, its strengths, and the workload that can fool it.",
+    "sections": [
+      {
+        "heading": "How LRU tracks recency",
+        "body": "A least-recently-used cache keeps a limited set of values and removes the item that has gone longest without being accessed. A hash map finds a key quickly; a doubly linked list keeps items in recency order. A read or write moves that item to the newest end, so lookup and eviction can both be constant time."
+      },
+      {
+        "heading": "A small example",
+        "body": "With capacity three, insert A, B, and C. Reading A makes it newest, so the order becomes B, C, A. Adding D evicts B. This works well when recently used values are likely to be used again, such as repeated lookups in a stable working set."
+      },
+      {
+        "heading": "When recency misleads",
+        "body": "A one-time scan through a huge dataset can push genuinely popular entries out of the cache. LRU also ignores how often an item is used. Measure hit rate against your real access pattern; consider admission rules, frequency-aware policies, or a larger cache when scans dominate."
+      }
+    ],
+    "_order": 1
+  },
+  {
+    "title": "Running a Local LLM on a Modest Laptop",
+    "cat": "Code Lab",
+    "date": "May 17, 2026",
+    "min": 5,
+    "excerpt": "Small quantized language models can be practical on ordinary hardware. Choose a model that fits memory, measure response speed, and match it to a narrow task.",
+    "sections": [
+      {
+        "heading": "What determines local performance",
+        "body": "Model size, quantization, context length, available memory, and whether inference uses the CPU or GPU all affect speed. Quantization stores weights with fewer bits, reducing memory use while trading some precision. The largest model that launches is not always the one that feels usable."
+      },
+      {
+        "heading": "Start with a measurable task",
+        "body": "Pick a small model and test a repeatable prompt such as summarizing a short note or classifying a handful of examples. Record startup time, tokens per second, memory pressure, and answer quality. Short contexts and focused prompts help keep resource use predictable."
+      },
+      {
+        "heading": "Set realistic expectations",
+        "body": "Local inference can help with private experiments, offline drafts, and learning how model serving works. It may be slower or less capable than a hosted model, and generated answers still need review. Use a benchmark from your own task before deciding the hardware is too weak."
+      }
+    ],
+    "_order": 8
+  },
+  {
+    "title": "Building an AI Agent That Actually Finishes Tasks",
+    "cat": "Code Lab",
+    "date": "May 26, 2026",
+    "min": 6,
+    "excerpt": "Reliable agents use bounded tools, small steps, observable checks, and explicit stop conditions. The control loop matters more than a dramatic demo.",
+    "sections": [
+      {
+        "heading": "Treat an agent as a controlled loop",
+        "body": "An agent typically receives a goal, chooses an allowed tool, observes the result, and decides what to do next. Each step should have a clear input and output. Keep the available actions narrow so the system can make progress without improvising across unrelated tasks."
+      },
+      {
+        "heading": "Check the result after each action",
+        "body": "A tool call returning successfully does not prove the goal is complete. Verify the actual file, page, or state the action was meant to change. If the result is unexpected, give the agent a recovery path such as retrying once, asking for missing information, or stopping with an explanation."
+      },
+      {
+        "heading": "Define boundaries and a finish line",
+        "body": "Set limits for retries, time, and tool scope, and require confirmation for actions that have external consequences. A useful agent can state what counts as done and stop when it is met. Small, checkable steps make failures easier to diagnose than long chains of unchecked actions."
+      }
+    ],
+    "_order": 9
+  },
+  {
+    "title": "RAG Without the Hype: What Really Matters",
+    "cat": "Code Lab",
+    "date": "June 3, 2026",
+    "min": 5,
+    "excerpt": "Retrieval-augmented generation depends on finding the right source passages. Improve chunking, metadata, and ranking before expecting a prompt change to fix missing evidence.",
+    "sections": [
+      {
+        "heading": "The retrieval step sets the ceiling",
+        "body": "A RAG system retrieves relevant passages and supplies them to a language model as context. If the evidence is missing, outdated, or poorly ranked, the model cannot reliably answer from it. Inspect retrieved passages before tuning generation settings."
+      },
+      {
+        "heading": "Make documents searchable",
+        "body": "Split source material into coherent chunks that preserve headings and nearby context. Attach useful metadata such as document title, section, date, and permissions. Combine semantic retrieval with keyword matching when exact names, error codes, or identifiers matter."
+      },
+      {
+        "heading": "Evaluate retrieval and answers separately",
+        "body": "Create a small set of representative questions with the source passages that should answer them. Measure whether retrieval finds those passages, then check whether the final answer is supported by them. This shows whether to improve indexing, ranking, context size, or answer instructions."
+      }
+    ],
+    "_order": 10
+  },
+  {
+    "title": "Tries, Trees and the Art of Autocomplete",
+    "cat": "Data Structure Den",
+    "date": "June 12, 2026",
+    "min": 4,
+    "excerpt": "A trie stores keys by shared prefixes, making prefix lookup natural. It can make autocomplete fast, but its memory and update costs depend on the representation.",
+    "sections": [
+      {
+        "heading": "How a trie represents words",
+        "body": "Each edge represents a character or token, and a path from the root spells a prefix. A marker at a node identifies a complete stored word. Searching for a prefix follows its characters rather than comparing that prefix with every word in the collection."
+      },
+      {
+        "heading": "Use the prefix to find suggestions",
+        "body": "For a dictionary containing `care`, `cart`, and `cat`, following `ca` reaches a shared node. Walking downward from that node discovers matching completions. A UI can limit the walk to a few results and update suggestions as the user types."
+      },
+      {
+        "heading": "Choose the representation deliberately",
+        "body": "A trie can use arrays, maps, or compressed edges. Arrays offer quick child access but may waste space for a large alphabet; maps save empty slots but add lookup overhead. For small datasets a sorted list or database index may be simpler, so measure before choosing."
+      }
+    ],
+    "_order": 11
+  },
+  {
+    "title": "Binary Search Is Harder Than It Looks",
+    "cat": "Data Structure Den",
+    "date": "June 20, 2026",
+    "min": 4,
+    "excerpt": "Binary search is simple only after its interval invariant is explicit. Define whether bounds are inclusive, then update them so every step makes progress.",
+    "sections": [
+      {
+        "heading": "The sorted-data requirement",
+        "body": "Binary search works because the data is ordered. At each comparison, the target can only be in one half of the remaining range. That halves the search space each step, giving logarithmic time, but an unsorted collection provides no such guarantee."
+      },
+      {
+        "heading": "Use a consistent interval",
+        "body": "A half-open interval `[low, high)` includes `low` and excludes `high`. Start with `low = 0` and `high = length`; compute `mid` inside that range. If the middle value is too small, set `low = mid + 1`; otherwise set `high = mid`. The range shrinks until it is empty or the target is found."
+      },
+      {
+        "heading": "Test the boundaries",
+        "body": "Check an empty array, one element, a target at either end, a missing target, and duplicate values. State what the function returns when no exact match exists. These cases expose off-by-one errors faster than testing only a target in the middle."
+      }
+    ],
+    "_order": 12
+  }
+]
